@@ -1,0 +1,401 @@
+:root {
+  color: #1f2937;
+  background: #f3f4f6;
+  font-family: Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.page-container {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.app-header {
+  padding: 1.5rem 0;
+  color: #ffffff;
+  background: #1e3a5f;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.navigation {
+  border-bottom: 1px solid #d1d5db;
+  background: #ffffff;
+}
+
+.navigation-content {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navigation-link {
+  display: inline-block;
+  padding: 1rem 0;
+  border: 0;
+  border-radius: 0;
+  color: #4b5563;
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.navigation-link-active {
+  color: #1d4ed8;
+  border-bottom: 3px solid #1d4ed8;
+}
+
+.navigation-link:hover:not(.navigation-link-disabled) {
+  color: #1d4ed8;
+  background: transparent;
+}
+
+.navigation-link-disabled {
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.users-page,
+.books-page,
+.loans-page {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.content-section {
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 5%);
+}
+
+.section-heading {
+  margin-bottom: 1.25rem;
+}
+
+.section-heading h2,
+.section-heading p {
+  margin: 0;
+}
+
+.section-heading h2 {
+  color: #1e3a5f;
+  font-size: 1.35rem;
+}
+
+.section-heading p {
+  margin-top: 0.35rem;
+  color: #6b7280;
+}
+
+.user-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #9ca3af;
+  border-radius: 0.25rem;
+  color: inherit;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: #2563eb;
+  outline: 2px solid #bfdbfe;
+}
+
+button {
+  align-self: end;
+  width: fit-content;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.25rem;
+  color: #ffffff;
+  background: #1d4ed8;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #1e40af;
+}
+
+button:disabled {
+  background: #93c5fd;
+  cursor: not-allowed;
+}
+
+.button-secondary {
+  color: #1f2937;
+  background: #e5e7eb;
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: #d1d5db;
+}
+
+.button-danger {
+  background: #b91c1c;
+}
+
+.button-danger:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.form-actions,
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.form-actions {
+  align-items: end;
+}
+
+.action-buttons {
+  min-width: max-content;
+}
+
+.loan-query-form {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+}
+
+.loan-query-form .form-field {
+  flex: 1;
+}
+
+.query-selection {
+  margin: 1rem 0;
+  color: #374151;
+  font-weight: 600;
+}
+
+.loan-status {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.loan-status-activo {
+  color: #1e3a5f;
+  background: #dbeafe;
+}
+
+.loan-status-vencido {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.loan-status-devuelto,
+.loan-returned-label {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.loan-returned-label {
+  display: inline-block;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  inset: 0;
+  padding: 1rem;
+  background: rgb(17 24 39 / 55%);
+}
+
+.modal {
+  width: min(680px, 100%);
+  max-height: calc(100vh - 2rem);
+  padding: 1.5rem;
+  overflow-y: auto;
+  border-radius: 0.5rem;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 25%);
+}
+
+.copies-modal {
+  width: min(900px, 100%);
+}
+
+.modal-header,
+.copies-section-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-close-button {
+  flex: 0 0 auto;
+}
+
+.copies-section {
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.copies-section h3 {
+  margin: 0 0 1rem;
+  color: #1e3a5f;
+  font-size: 1.1rem;
+}
+
+.copy-status {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.copy-status-available {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.copy-status-loaned {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.message {
+  margin: 0 0 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 0.25rem;
+}
+
+.message-error {
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+.message-loading {
+  color: #1e3a5f;
+  background: #eff6ff;
+}
+
+.success-toast {
+  position: fixed;
+  z-index: 20;
+  top: 1rem;
+  right: 1rem;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid #86efac;
+  border-radius: 0.35rem;
+  color: #166534;
+  background: #f0fdf4;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+}
+
+.field-error {
+  color: #b91c1c;
+  font-size: 0.875rem;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.8rem;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+th {
+  color: #374151;
+  background: #f9fafb;
+}
+
+.empty-state {
+  padding: 1.5rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .user-form {
+    grid-template-columns: 1fr;
+  }
+
+  .loan-query-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .action-buttons button {
+    width: auto;
+  }
+
+  .navigation-content {
+    gap: 1rem;
+  }
+
+  .modal-header,
+  .copies-section-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .modal-close-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.vscode
+.idea
+.env
+*.log
+logs
+coverage
+*.tmp
+*.temp
